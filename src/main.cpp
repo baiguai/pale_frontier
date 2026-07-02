@@ -25,10 +25,15 @@
 
 int main(void)
 {
-    // SetConfigFlags(FLAG_FULLSCREEN_MODE);
+    logging::createLogDirectories();
+    logging::debuglog("Beginning the game...");
+
+    //SetConfigFlags(FLAG_FULLSCREEN_MODE);
     InitWindow(window_width, window_height, title);
     SetTargetFPS(60);
     HideCursor();
+
+    logging::debuglog("Window initialized.");
 
     bool running {true };
 

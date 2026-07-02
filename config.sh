@@ -21,11 +21,16 @@ LIBS=(
     "libs/raylib/libraylib.a"
 )
 
+LIBS_WINDOWS=(
+    "libs/raylib/libraylib-mingw.a"
+)
+
 HEADERS=(
     "src/config.hpp"
     "src/fileio.hpp"
     "src/global.hpp"
     "src/main.hpp"
+    "src/logging.hpp"
     "src/space/spaceloop.hpp"
     "src/surface/surfaceloop.hpp"
     "src/space/planets.hpp"
