@@ -20,7 +20,6 @@ enum class GameScreen
 inline GameScreen currentScreen { GameScreen::SPACE };
 
 #include "../libs/raylib/raylib.h"
-#include "logging.hpp"
 #include "fastrand.hpp"
 #include "random.h"
 #include <iostream>

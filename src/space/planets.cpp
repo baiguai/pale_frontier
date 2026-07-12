@@ -11,7 +11,7 @@ namespace space_loop
 
     void loadPlanetTextures()
     {
-        logging::debuglog("Loading planet textures...");
+        // logging::debuglog("Loading planet textures...");
 
         planetTextures.clear();
         std::string dir = "data/space/assets/planets/";
@@ -41,7 +41,7 @@ namespace space_loop
             planetTextures.push_back(LoadTexture(path.c_str()));
         }
 
-        logging::debuglog("Planet textures loaded.");
+        // logging::debuglog("Planet textures loaded.");
     }
 
     void unloadPlanetTextures()

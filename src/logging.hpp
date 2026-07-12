@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include <chrono>
-#include <format>
+#include <fmt/format.h>
 #include "fileio.hpp"
 
 namespace logging
@@ -17,7 +17,7 @@ namespace logging
     inline auto debugLogFileName()
     {
         auto now = std::chrono::system_clock::now();
-        return std::format("data/logging/{:%Y%m%d}_debuglog.txt", now);
+        return fmt::format("data/logging/{:%Y%m%d}_debuglog.txt", now);
     }
 
     inline auto logFileName()

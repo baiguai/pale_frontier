@@ -14,6 +14,9 @@ if(UNIX AND NOT APPLE)
     # Linux/X11
     find_package(X11 REQUIRED)
     target_link_libraries(<<TARGET_NAME>> PRIVATE X11::X11 X11::Xfixes)
+
+    # Format
+    find_package(fmt REQUIRED)
 elseif(APPLE)
     # macOS
     find_library(COCOA Cocoa)
@@ -23,6 +26,9 @@ elseif(WIN32)
     # Windows
     target_link_libraries(<<TARGET_NAME>> PRIVATE user32 kernel32 gdi32)
 endif()
+
+# Custom linking
+target_link_libraries(<<TARGET_NAME>> PRIVATE fmt::fmt)
 
 # Compiler-specific options
 if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang")

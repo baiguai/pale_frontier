@@ -30,7 +30,6 @@ HEADERS=(
     "src/fileio.hpp"
     "src/global.hpp"
     "src/main.hpp"
-    "src/logging.hpp"
     "src/space/spaceloop.hpp"
     "src/surface/surfaceloop.hpp"
     "src/space/planets.hpp"
