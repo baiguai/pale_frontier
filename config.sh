@@ -15,10 +15,15 @@ SOURCES=(
     "src/surface/player.cpp"
     "src/surface/clouds.cpp"
     "src/fastrand.cpp"
+    "src/glibc_compat.c"
 )
 
 LIBS=(
     "libs/raylib/libraylib.a"
+)
+
+LIBS_WINDOWS=(
+    "libs/raylib/libraylib-mingw.a"
 )
 
 HEADERS=(

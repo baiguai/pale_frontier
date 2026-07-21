@@ -80,7 +80,7 @@ namespace space_loop
 
                 if (frand.randInteger(0, item_distance) == 1)
                 {
-                    int texIndex = frand.randInteger(0, itemTextures.size());
+                    int texIndex = frand.randInteger(0, (int)itemTextures.size());
 
                     float draw_x = (x - cam_x_frac) * item_sector_size;
                     float draw_y = (y - cam_y_frac) * item_sector_size;

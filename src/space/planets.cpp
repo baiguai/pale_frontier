@@ -11,6 +11,8 @@ namespace space_loop
 
     void loadPlanetTextures()
     {
+        // logging::debuglog("Loading planet textures...");
+
         planetTextures.clear();
         std::string dir = "data/space/assets/planets/";
         if (!fs::exists(dir))
@@ -38,6 +40,8 @@ namespace space_loop
         {
             planetTextures.push_back(LoadTexture(path.c_str()));
         }
+
+        // logging::debuglog("Planet textures loaded.");
     }
 
     void unloadPlanetTextures()
@@ -77,10 +81,10 @@ namespace space_loop
                 {
                     if (frand.randInteger(0, item_distance) == 1)
                     {
-                        return GameScreen::SPACE;
+                        continue;
                     }
 
-                    int texIndex = frand.randInteger(0, planetTextures.size());
+                    int texIndex = frand.randInteger(0, (int)planetTextures.size());
 
                     float draw_x = (x - cam_x_frac) * planet_sector_size;
                     float draw_y = (y - cam_y_frac) * planet_sector_size;
