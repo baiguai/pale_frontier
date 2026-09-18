@@ -42,6 +42,8 @@ const int surface_sector_size { 8 };
 inline int player_space_fuel { 100 };
 inline int player_surface_fuel { 100 };
 
+inline int player_minerals { 0 };
+
 
 inline Frand::FastRand frand{};
 

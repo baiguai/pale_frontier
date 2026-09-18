@@ -10,7 +10,7 @@ SOURCES=(
     "src/surface/surfaceloop.cpp"
     "src/space/planets.cpp"
     "src/space/items.cpp"
-    "src/space/surface_items.cpp"
+    "src/surface/surface_items.cpp"
     "src/space/stars.cpp"
     "src/space/player.cpp"
     "src/surface/player.cpp"
