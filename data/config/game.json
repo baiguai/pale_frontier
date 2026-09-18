@@ -3,12 +3,12 @@
     "init": {
       "seed": 23232323
     },
-    "screen": "SPACE"
+    "screen": "SURFACE"
   },
   "startup": {
     "planet": {
-      "x": 14480.0,
-      "y": 19647.0
+      "x": 18354.0,
+      "y": 25689.0
     }
   }
 }
