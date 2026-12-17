@@ -25,4 +25,5 @@ echo ""
 echo ""
 
 # Run the application
-"./build/bin/$APP_NAME"
+cd "./build/bin/"
+"./$APP_NAME"

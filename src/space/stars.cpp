@@ -1,4 +1,5 @@
 #include "stars.hpp"
+#include <cmath>
 
 namespace space_loop
 {
@@ -37,8 +38,8 @@ namespace space_loop
             if (ox > 0) ox -= (float)l.tex.width;
             if (oy > 0) oy -= (float)l.tex.height;
 
-            int tilesX = GetScreenWidth()  / l.tex.width  + 2;
-            int tilesY = GetScreenHeight() / l.tex.height + 2;
+            int tilesX = (int)ceil((GetScreenWidth()  - ox) / (float)l.tex.width);
+            int tilesY = (int)ceil((GetScreenHeight() - oy) / (float)l.tex.height);
 
             for (int tx = 0; tx < tilesX; tx++)
                 for (int ty = 0; ty < tilesY; ty++)

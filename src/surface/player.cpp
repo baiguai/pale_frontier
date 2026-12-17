@@ -39,5 +39,10 @@ namespace surface_loop
         Vector2 position = { 20, 20 };
         std::string fuel = "Rover Fuel: " + std::to_string(player_surface_fuel);
         DrawTextEx(font, fuel.c_str(), position, 20, 2, BLACK);
+
+        position.y += 25;
+
+        std::string minerals = "Player Minerals: " + std::to_string(player_minerals);
+        DrawTextEx(font, minerals.c_str(), position, 20, 2, BLACK);
     }
 }

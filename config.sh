@@ -10,15 +10,21 @@ SOURCES=(
     "src/surface/surfaceloop.cpp"
     "src/space/planets.cpp"
     "src/space/items.cpp"
+    "src/surface/surface_items.cpp"
     "src/space/stars.cpp"
     "src/space/player.cpp"
     "src/surface/player.cpp"
     "src/surface/clouds.cpp"
     "src/fastrand.cpp"
+    "src/glibc_compat.c"
 )
 
 LIBS=(
     "libs/raylib/libraylib.a"
+)
+
+LIBS_WINDOWS=(
+    "libs/raylib/libraylib-mingw.a"
 )
 
 HEADERS=(
@@ -30,6 +36,7 @@ HEADERS=(
     "src/surface/surfaceloop.hpp"
     "src/space/planets.hpp"
     "src/space/items.hpp"
+    "src/space/surface_items.hpp"
     "src/space/stars.hpp"
     "src/space/player.hpp"
     "src/surface/player.hpp"

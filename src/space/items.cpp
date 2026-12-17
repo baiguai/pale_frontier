@@ -12,31 +12,66 @@ namespace space_loop
     void loadItemTextures()
     {
         itemTextures.clear();
-        std::string dir = "data/space/assets/items/";
-        if (!fs::exists(dir))
+
+        std::string itemDir = "data/space/items/";
+        if (!fs::exists(itemDir))
         {
-            std::cout << "ERROR:: Items assets DIR does not exist.\n";
+            std::cout << "ERROR:: Items JSON DIR does not exist.\n";
             return;
         }
 
-        std::vector<std::string> files;
-        for (const auto& entry : fs::directory_iterator(dir))
+        // Collect item JSON files in index order (item_0.json, item_1.json, ...)
+        std::vector<std::string> jsonFiles;
+        for (const auto& entry : fs::directory_iterator(itemDir))
         {
             if (entry.is_regular_file())
             {
-                auto path = entry.path().string();
-                if (path.ends_with(".png"))
+                auto name = entry.path().filename().string();
+                if (name.rfind("item_", 0) == 0 && name.ends_with(".json"))
                 {
-                    files.push_back(path);
+                    jsonFiles.push_back(name);
                 }
             }
         }
+        std::sort(jsonFiles.begin(), jsonFiles.end());
 
-        std::sort(files.begin(), files.end());
-
-        for (const auto& path : files)
+        for (const auto& file : jsonFiles)
         {
-            itemTextures.push_back(LoadTexture(path.c_str()));
+            // Extract the texIndex from the filename, e.g. "item_0.json" -> 0
+            int texIndex = std::stoi(file.substr(5, file.size() - 10));
+
+            std::ifstream in(itemDir + file);
+            json j;
+            in >> j;
+
+            // The top-level action ("refuel", "mineral", ...) has a matching asset folder
+            std::string type = j.begin().key();
+            std::string typeDir = "data/space/assets/items/" + type + "/";
+
+            std::string texPath;
+            if (fs::exists(typeDir))
+            {
+                for (const auto& entry : fs::directory_iterator(typeDir))
+                {
+                    if (entry.is_regular_file() && entry.path().extension() == ".png")
+                    {
+                        texPath = entry.path().string();
+                        break;
+                    }
+                }
+            }
+
+            if (texPath.empty())
+            {
+                std::cout << "ERROR:: No texture found for item type '" << type << "' in " << typeDir << "\n";
+                continue;
+            }
+
+            if ((size_t)texIndex >= itemTextures.size())
+            {
+                itemTextures.resize(texIndex + 1);
+            }
+            itemTextures[texIndex] = LoadTexture(texPath.c_str());
         }
     }
 
@@ -80,7 +115,7 @@ namespace space_loop
 
                 if (frand.randInteger(0, item_distance) == 1)
                 {
-                    int texIndex = frand.randInteger(0, itemTextures.size());
+                    int texIndex = frand.randInteger(0, (int)itemTextures.size() - 1);
 
                     float draw_x = (x - cam_x_frac) * item_sector_size;
                     float draw_y = (y - cam_y_frac) * item_sector_size;
@@ -101,7 +136,7 @@ namespace space_loop
 
                         configureItem(global_sector.x, global_sector.y, texIndex);
 
-                        space_camera.x = space_camera.x - item_sector_size;
+                        // space_camera.x = space_camera.x - item_sector_size;
                     }
                 }
             }
@@ -132,6 +167,12 @@ namespace space_loop
                     player_space_fuel += value;
                     if (player_space_fuel > 100)
                         player_space_fuel = 100;
+                }
+
+                if (action == "mineral")
+                {
+                    int value = data.value("value", 0);
+                    player_minerals += value;
                 }
             }
         }

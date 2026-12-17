@@ -13,7 +13,9 @@ uint32_t Frand::FastRand::rnd()
 
 int Frand::FastRand::randInteger(int min, int max)
 {
-  return (rnd() % (max - min)) + min;
+  int range = max - min;
+  if (range <= 0) return min;
+  return (rnd() % range) + min;
 }
 
 double Frand::FastRand::randDouble(double min, double max)

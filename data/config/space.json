@@ -1,0 +1,30 @@
+{
+  "game": {
+    "location": {
+      "x": 17570,
+      "y": 29864
+    }
+  },
+  "items": {
+    "distance": 180000
+  },
+  "planets": {
+    "distance": 64000
+  },
+  "player": {
+    "fuel": 98
+  },
+  "stars": {
+    "lvl1": {
+      "distance": 9000
+    },
+    "lvl2": {
+      "distance": 3000
+    },
+    "lvl3": {
+      "distance": 18000
+    }
+  },
+  "taken_items": [
+  ]
+}

@@ -15,9 +15,16 @@ echo "Building $APP_NAME for Windows..."
 # Determine build type
 BUILD_TYPE_FLAGS=""
 BUILD_MESSAGE="DEBUG"
+SUBSYSTEM="-mwindows"
 if [ "$1" == "r" ]; then
-    BUILD_TYPE_FLAGS="-s" # Strip all symbol tables
+    BUILD_TYPE_FLAGS="-s"
     BUILD_MESSAGE="RELEASE"
+    shift
+elif [ "$1" == "debug" ]; then
+    SUBSYSTEM="-mconsole"
+    BUILD_MESSAGE="DEBUG (console)"
+    echo "Using console subsystem for debug output."
+    shift
 fi
 echo "Performing $BUILD_MESSAGE build."
 
@@ -37,6 +44,13 @@ if ! command -v x86_64-w64-mingw32-g++ &> /dev/null; then
     exit 1
 fi
 
+# Check for Windows-compatible raylib library
+if [ ! -f "libs/raylib/libraylib-mingw.a" ]; then
+    echo "Error: Windows raylib library not found at libs/raylib/libraylib-mingw.a"
+    echo "Run ./setup-windows-libs.sh first to build it"
+    exit 1
+fi
+
 # Create build directory
 mkdir -p build-windows
 
@@ -51,10 +65,11 @@ x86_64-w64-mingw32-g++ -std=c++20 \
     -static-libstdc++ \
     -static \
     $BUILD_TYPE_FLAGS \
-    -mwindows \
+    $SUBSYSTEM \
     -o "build-windows/$APP_NAME.exe" \
     "${SOURCES[@]}" \
-    "${LIBS[@]}" \
+    "${LIBS_WINDOWS[@]}" \
+    -lopengl32 \
     -luser32 \
     -lgdi32 \
     -lkernel32 \

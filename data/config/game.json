@@ -1,0 +1,14 @@
+{
+  "game": {
+    "init": {
+      "seed": 23232323
+    },
+    "screen": "SURFACE"
+  },
+  "startup": {
+    "planet": {
+      "x": 17698.0,
+      "y": 29927.0
+    }
+  }
+}
