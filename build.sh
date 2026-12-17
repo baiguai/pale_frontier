@@ -68,8 +68,8 @@ if [ -f "bin/$APP_NAME" ]; then
     # mkdir -p "./bin/data/themes"
     # cp -r ../themes/* "./bin/data/themes/" 2>/dev/null || true
 
-    mkdir -p "./build/bin/data"
-    cp -a ./data/. "./build/bin/data/" 2>/dev/null || true
+    mkdir -p "./bin/data"
+    cp -a ../data/. "./bin/data/"
 
 
 

@@ -115,7 +115,7 @@ namespace space_loop
 
                 if (frand.randInteger(0, item_distance) == 1)
                 {
-                    int texIndex = frand.randInteger(0, (int)itemTextures.size());
+                    int texIndex = frand.randInteger(0, (int)itemTextures.size() - 1);
 
                     float draw_x = (x - cam_x_frac) * item_sector_size;
                     float draw_y = (y - cam_y_frac) * item_sector_size;
@@ -136,7 +136,7 @@ namespace space_loop
 
                         configureItem(global_sector.x, global_sector.y, texIndex);
 
-                        space_camera.x = space_camera.x - item_sector_size;
+                        // space_camera.x = space_camera.x - item_sector_size;
                     }
                 }
             }
