@@ -167,12 +167,14 @@ namespace space_loop
                     player_space_fuel += value;
                     if (player_space_fuel > 100)
                         player_space_fuel = 100;
+                    saveSpaceFuel();
                 }
 
                 if (action == "mineral")
                 {
                     int value = data.value("value", 0);
                     player_minerals += value;
+                    savePlayerMinerals();
                 }
             }
         }

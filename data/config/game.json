@@ -3,7 +3,10 @@
     "init": {
       "seed": 23232323
     },
-    "screen": "SURFACE"
+    "screen": "SPACE"
+  },
+  "player": {
+    "minerals": 1
   },
   "startup": {
     "planet": {
