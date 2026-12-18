@@ -2,16 +2,36 @@
 #include <filesystem>
 #include <algorithm>
 #include <iomanip>
+#include <cstdio>
 #include "items.hpp"
 namespace fs = std::filesystem;
 
 namespace space_loop
 {
     std::vector<Texture2D> itemTextures;
+    std::vector<std::string> itemEffects;
+    // Per-item RGBA color for effects, parsed from the item's "effect-color" field.
+    std::vector<Color> itemEffectColors;
+
+    // Convert a comma-separated "r, g, b, a" string into a raylib Color.
+    Color parseEffectColor(const std::string& text)
+    {
+        // Default to white if the field is missing or malformed.
+        Color color{ 255, 255, 255, 255 };
+        if (std::sscanf(text.c_str(), "%hhu, %hhu, %hhu, %hhu",
+                        &color.r, &color.g, &color.b, &color.a) != 4)
+        {
+            std::cout << "ERROR:: Invalid effect-color '" << text << "'; using white.\n";
+        }
+        return color;
+    }
 
     void loadItemTextures()
     {
         itemTextures.clear();
+        itemEffects.clear();
+        // Reset all per-item data before reloading the item JSON files.
+        itemEffectColors.clear();
 
         std::string itemDir = "data/space/items/";
         if (!fs::exists(itemDir))
@@ -71,8 +91,17 @@ namespace space_loop
             {
                 itemTextures.resize(texIndex + 1);
             }
+            // Keep effect metadata indexed the same way as the textures.
+            itemEffects.resize(itemTextures.size());
+            itemEffectColors.resize(itemTextures.size());
             itemTextures[texIndex] = LoadTexture(texPath.c_str());
+            itemEffects[texIndex] = j[type].value("effect", std::string{});
+            // Read "effect-color" so the glow uses the configured RGBA value.
+            itemEffectColors[texIndex] =
+                parseEffectColor(j[type].value("effect-color", std::string{ "255, 255, 255, 255" }));
         }
+        itemEffects.resize(itemTextures.size());
+        itemEffectColors.resize(itemTextures.size());
     }
 
     void unloadItemTextures()
@@ -111,7 +140,9 @@ namespace space_loop
                     if (t.first == global_sector.x && t.second == global_sector.y) { alreadyTaken = true; break; }
                 if (alreadyTaken) continue;
 
-                frand.seed = Frand::PerfectHash(global_sector.x, global_sector.y, game_init_seed);
+                // Keep the per-sector hash so each item can have its own animation phase.
+                uint64_t sectorSeed = Frand::PerfectHash(global_sector.x, global_sector.y, game_init_seed);
+                frand.seed = sectorSeed;
 
                 if (frand.randInteger(0, item_distance) == 1)
                 {
@@ -120,13 +151,35 @@ namespace space_loop
                     float draw_x = (x - cam_x_frac) * item_sector_size;
                     float draw_y = (y - cam_y_frac) * item_sector_size;
 
-                    DrawTexture(itemTextures[texIndex], draw_x, draw_y, WHITE);
+                    // Sprite dimensions are needed both for the glow and the pickup check.
+                    Texture2D tex = itemTextures[texIndex];
+                    float texW = tex.width;
+                    float texH = tex.height;
+
+                    // Effects are stored by item index, so only items with "effect": "glow" draw a ring.
+                    if (texIndex < (int)itemEffects.size() &&
+                        texIndex < (int)itemEffectColors.size() &&
+                        itemEffects[texIndex] == "glow")
+                    {
+                        // phase runs from 0 to 1 over one cycle; the hash offsets each item so
+                        // neighbouring items do not pulse in lockstep.
+                        float period = 1.4f;
+                        float phase = std::fmod(static_cast<float>(GetTime()) + (sectorSeed % 1000) / 1000.0f, period) / period;
+
+                        // The ring starts just outside the sprite, expands 14 pixels, and fades out.
+                        Vector2 center{ draw_x + texW / 2.0f, draw_y + texH / 2.0f };
+                        float radius = texW / 2.0f + 2.0f + phase * 14.0f;
+
+                        // Draw the thin outline first so the sprite stays on top of it.
+                        // Use the per-item configured color instead of a hard-coded value.
+                        Color glowColor = itemEffectColors[texIndex];
+                        DrawCircleLinesEx(center, radius, 1.0f, Fade(glowColor, 0.8f * (1.0f - phase)));
+                    }
+
+                    DrawTexture(tex, draw_x, draw_y, WHITE);
 
                     float centerX = GetScreenWidth() / 2.0f;
                     float centerY = GetScreenHeight() / 2.0f;
-                    float texW = itemTextures[texIndex].width;
-                    float texH = itemTextures[texIndex].height;
-                
                     // Check if the center of the screen is within the item's texture bounds
                     if (draw_x <= centerX && centerX <= draw_x + texW &&
                         draw_y <= centerY && centerY <= draw_y + texH)
@@ -167,12 +220,14 @@ namespace space_loop
                     player_space_fuel += value;
                     if (player_space_fuel > 100)
                         player_space_fuel = 100;
+                    saveSpaceFuel();
                 }
 
                 if (action == "mineral")
                 {
                     int value = data.value("value", 0);
                     player_minerals += value;
+                    savePlayerMinerals();
                 }
             }
         }
