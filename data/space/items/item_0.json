@@ -1,6 +1,7 @@
 {
   "refuel": {
     "value": 10,
-    "effect": "glow"
+    "effect": "glow",
+    "effect-color": "0, 200, 255, 255"
   }
 }
