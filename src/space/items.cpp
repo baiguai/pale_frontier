@@ -8,10 +8,12 @@ namespace fs = std::filesystem;
 namespace space_loop
 {
     std::vector<Texture2D> itemTextures;
+    std::vector<std::string> itemEffects;
 
     void loadItemTextures()
     {
         itemTextures.clear();
+        itemEffects.clear();
 
         std::string itemDir = "data/space/items/";
         if (!fs::exists(itemDir))
@@ -71,8 +73,11 @@ namespace space_loop
             {
                 itemTextures.resize(texIndex + 1);
             }
+            itemEffects.resize(itemTextures.size());
             itemTextures[texIndex] = LoadTexture(texPath.c_str());
+            itemEffects[texIndex] = j[type].value("effect", std::string{});
         }
+        itemEffects.resize(itemTextures.size());
     }
 
     void unloadItemTextures()
@@ -111,7 +116,9 @@ namespace space_loop
                     if (t.first == global_sector.x && t.second == global_sector.y) { alreadyTaken = true; break; }
                 if (alreadyTaken) continue;
 
-                frand.seed = Frand::PerfectHash(global_sector.x, global_sector.y, game_init_seed);
+                // Keep the per-sector hash so each item can have its own animation phase.
+                uint64_t sectorSeed = Frand::PerfectHash(global_sector.x, global_sector.y, game_init_seed);
+                frand.seed = sectorSeed;
 
                 if (frand.randInteger(0, item_distance) == 1)
                 {
@@ -120,13 +127,32 @@ namespace space_loop
                     float draw_x = (x - cam_x_frac) * item_sector_size;
                     float draw_y = (y - cam_y_frac) * item_sector_size;
 
-                    DrawTexture(itemTextures[texIndex], draw_x, draw_y, WHITE);
+                    // Sprite dimensions are needed both for the glow and the pickup check.
+                    Texture2D tex = itemTextures[texIndex];
+                    float texW = tex.width;
+                    float texH = tex.height;
+
+                    // Effects are stored by item index, so only items with "effect": "glow" draw a ring.
+                    if (texIndex < (int)itemEffects.size() && itemEffects[texIndex] == "glow")
+                    {
+                        // phase runs from 0 to 1 over one cycle; the hash offsets each item so
+                        // neighbouring items do not pulse in lockstep.
+                        float period = 1.4f;
+                        float phase = std::fmod(static_cast<float>(GetTime()) + (sectorSeed % 1000) / 1000.0f, period) / period;
+
+                        // The ring starts just outside the sprite, expands 14 pixels, and fades out.
+                        Vector2 center{ draw_x + texW / 2.0f, draw_y + texH / 2.0f };
+                        float radius = texW / 2.0f + 2.0f + phase * 14.0f;
+
+                        // Draw the thin outline first so the sprite stays on top of it.
+                        Color neonBlue{0, 200, 255, 255};
+                        DrawCircleLinesEx(center, radius, 1.0f, Fade(neonBlue, 0.8f * (1.0f - phase)));
+                    }
+
+                    DrawTexture(tex, draw_x, draw_y, WHITE);
 
                     float centerX = GetScreenWidth() / 2.0f;
                     float centerY = GetScreenHeight() / 2.0f;
-                    float texW = itemTextures[texIndex].width;
-                    float texH = itemTextures[texIndex].height;
-                
                     // Check if the center of the screen is within the item's texture bounds
                     if (draw_x <= centerX && centerX <= draw_x + texW &&
                         draw_y <= centerY && centerY <= draw_y + texH)
