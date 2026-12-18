@@ -1,0 +1,17 @@
+{
+  "game": {
+    "init": {
+      "seed": 23232323
+    },
+    "screen": "SPACE"
+  },
+  "player": {
+    "minerals": 1
+  },
+  "startup": {
+    "planet": {
+      "x": 17698.0,
+      "y": 29927.0
+    }
+  }
+}

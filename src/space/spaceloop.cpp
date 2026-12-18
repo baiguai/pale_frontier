@@ -33,6 +33,7 @@ namespace space_loop
             if (fuel_usage_count % (30 * 60) == 0)
             {
                 --player_space_fuel;
+                saveSpaceFuel();
                 fuel_usage_count = 0;
             }
 

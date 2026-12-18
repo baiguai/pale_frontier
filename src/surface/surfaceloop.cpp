@@ -337,6 +337,7 @@ namespace surface_loop
             if (fuel_usage_count % (20 * 60) == 0)
             {
                 --player_surface_fuel;
+                saveSurfaceFuel();
                 fuel_usage_count = 0;
             }
 

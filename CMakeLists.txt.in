@@ -14,9 +14,6 @@ if(UNIX AND NOT APPLE)
     # Linux/X11
     find_package(X11 REQUIRED)
     target_link_libraries(<<TARGET_NAME>> PRIVATE X11::X11 X11::Xfixes)
-
-    # Format
-    find_package(fmt REQUIRED)
 elseif(APPLE)
     # macOS
     find_library(COCOA Cocoa)
@@ -28,6 +25,19 @@ elseif(WIN32)
 endif()
 
 # Custom linking
+# Vendored header-only fmt (libs/fmt) for logging; available on all platforms
+if(NOT TARGET fmt::fmt)
+    if(EXISTS ${CMAKE_SOURCE_DIR}/libs/fmt/include/fmt/format.h)
+        add_library(fmt::fmt INTERFACE IMPORTED)
+        set_target_properties(fmt::fmt PROPERTIES
+            INTERFACE_INCLUDE_DIRECTORIES ${CMAKE_SOURCE_DIR}/libs/fmt/include
+            INTERFACE_COMPILE_DEFINITIONS "FMT_HEADER_ONLY"
+        )
+    else()
+        message(FATAL_ERROR "System fmt not found and libs/fmt/include is "
+            "missing. Ensure fmt headers are vendored, or install libfmt-dev.")
+    endif()
+endif()
 target_link_libraries(<<TARGET_NAME>> PRIVATE fmt::fmt)
 
 # Compiler-specific options

@@ -70,6 +70,7 @@ inline void loadVarsFromConfig()
 {
     std::string_view t { "SPACE" };
     game_init_seed = readJsonValue("data/config/game.json", "game.init.seed", 23232323);
+    player_minerals = readJsonValue("data/config/game.json", "player.minerals", 0);
     std::string_view scr = readJsonValue("data/config/game.json", "game.screen", t);
 
     if (scr == "SPACE")
@@ -105,6 +106,7 @@ inline void loadVarsFromConfig()
 inline void saveVarsToConfig()
 {
     saveJsonValue("data/config/game.json", "game.init.seed", game_init_seed);
+    saveJsonValue("data/config/game.json", "player.minerals", player_minerals);
 
     saveJsonValue("data/config/space.json", "player.fuel", player_space_fuel);
     saveJsonValue("data/config/space.json", "items.distance", item_distance);
@@ -121,6 +123,21 @@ inline void saveVarsToConfig()
     saveJsonValue("data/config/surface.json", "game.location.y", static_cast<int>(floor(surface_camera.y)));
 
     saveTakenItems();
+}
+
+inline void savePlayerMinerals()
+{
+    saveJsonValue("data/config/game.json", "player.minerals", player_minerals);
+}
+
+inline void saveSpaceFuel()
+{
+    saveJsonValue("data/config/space.json", "player.fuel", player_space_fuel);
+}
+
+inline void saveSurfaceFuel()
+{
+    saveJsonValue("data/config/surface.json", "player.fuel", player_surface_fuel);
 }
 
 inline void setCurrentScreen(GameScreen scr)
