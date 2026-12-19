@@ -1,5 +1,5 @@
-#ifndef ITEMS_H
-#define ITEMS_H
+#ifndef SPACE_ITEMS_H
+#define SPACE_ITEMS_H
 
 #include "../global.hpp"
 #include <cmath>

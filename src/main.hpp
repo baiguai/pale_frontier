@@ -31,12 +31,12 @@ inline GameScreen currentScreen { GameScreen::SPACE };
 #include "space/spaceloop.hpp"
 #include "space/planets.hpp"
 #include "space/items.hpp"
-#include "surface/surface_items.hpp"
 #include "space/stars.hpp"
 #include "space/player.hpp"
 #include "surface/surfaceloop.hpp"
 #include "surface/player.hpp"
 #include "surface/clouds.hpp"
+#include "surface/items.hpp"
 
 void drawSpace();
 

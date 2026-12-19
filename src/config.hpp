@@ -82,6 +82,7 @@ inline void loadVarsFromConfig()
 
     player_space_fuel = readJsonValue("data/config/space.json", "player.fuel", 100);
     item_distance = readJsonValue("data/config/space.json", "items.distance", 180000);
+    sfc_item_distance = readJsonValue("data/config/surface.json", "items.distance", 1800);
     planet_distance = readJsonValue("data/config/space.json", "planets.distance", 64000);
     star_distance_01 = readJsonValue("data/config/space.json", "stars.lvl1.distance", 9000);
     star_distance_02 = readJsonValue("data/config/space.json", "stars.lvl2.distance", 3000);
