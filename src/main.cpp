@@ -41,6 +41,7 @@ int main(void)
 
     loadVarsFromConfig();
 
+    bool resumeSurface = (currentScreen == GameScreen::SURFACE);
 
     while (running)
     {
@@ -61,7 +62,8 @@ int main(void)
 
             case GameScreen::SURFACE:
                 setCurrentScreen(currentScreen);
-                currentScreen = surface_loop::runGameLoop();
+                currentScreen = surface_loop::runGameLoop(resumeSurface);
+                resumeSurface = false;
                 break;
         }
 
@@ -72,9 +74,7 @@ int main(void)
         }
     }
 
-
-    saveVarsToConfig();
-
+    // saveVarsToConfig();
 
     CloseWindow();
     return 0;

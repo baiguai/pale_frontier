@@ -13,6 +13,8 @@ const char* const title { "Pale Frontier" };
 
 const int item_sector_size { 13 };
 inline int item_distance { 0 };
+const int sfc_item_sector_size { 5 };
+inline int sfc_item_distance { 0 };
 
 inline Vector2 space_camera{ 0, 0 };
 inline float space_speed {0.5f };

@@ -2,10 +2,13 @@
   "game": {
     "location": {
       "x": -113,
-      "y": -67
+      "y": -65
     }
   },
+  "items": {
+    "distance": 180000
+  },
   "player": {
-    "fuel": 97
+    "fuel": 99
   }
 }
