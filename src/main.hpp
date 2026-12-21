@@ -13,6 +13,7 @@ enum class GameScreen
     OPTIONS,
     SPACE,
     SURFACE,
+    BUILD,
     BASE,
     GAME_OVER,
     QUIT
