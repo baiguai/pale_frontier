@@ -2,6 +2,7 @@
 #define SURFACE_ITEMS_H
 
 #include "../global.hpp"
+#include "../items/effects.hpp"
 #include <cmath>
 
 namespace surface_loop

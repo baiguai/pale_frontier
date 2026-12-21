@@ -50,6 +50,7 @@ inline int player_minerals { 0 };
 inline Frand::FastRand frand{};
 
 inline std::vector<std::pair<int,int>> taken_items;
+inline std::vector<std::pair<int,int>> taken_surface_items;
 
 #include "main.hpp"
 
