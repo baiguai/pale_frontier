@@ -134,7 +134,8 @@ namespace surface_loop
                 Point global_sector { cam_x_int + x, cam_y_int + y };
 
                 bool alreadyTaken = false;
-                for (const auto& t : taken_items)
+
+                for (const auto& t : taken_surface_items)
                     if (t.first == global_sector.x && t.second == global_sector.y) { alreadyTaken = true; break; }
                 if (alreadyTaken) continue;
 
@@ -198,8 +199,8 @@ namespace surface_loop
 
     void configureItem(int sector_x, int sector_y, int texIndex)
     {
-        taken_items.push_back({sector_x, sector_y});
-        saveTakenItems();
+        taken_surface_items.push_back({sector_x, sector_y});
+        saveTakenSurfaceItems();
 
         std::string itemPath = "data/surface/items/item_" + std::to_string(texIndex) + ".json";
         if (fileExists(itemPath))
