@@ -7,7 +7,7 @@ set -e  # Exit on any error
 source ./config.sh
 
 echo "Building $APP_NAME..."
-./build.sh
+./build.sh "$@"
 
 # Check if build was successful
 if [ ! -f "build/bin/$APP_NAME" ]; then

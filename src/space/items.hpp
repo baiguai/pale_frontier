@@ -2,6 +2,7 @@
 #define SPACE_ITEMS_H
 
 #include "../global.hpp"
+#include "../items/effects.hpp"
 #include <cmath>
 
 namespace space_loop

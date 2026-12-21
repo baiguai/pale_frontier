@@ -2,16 +2,6 @@
   "game": {
     "init": {
       "seed": 23232323
-    },
-    "screen": "SURFACE"
-  },
-  "player": {
-    "minerals": 1
-  },
-  "startup": {
-    "planet": {
-      "x": 23943.0,
-      "y": 29886.0
     }
   }
 }
