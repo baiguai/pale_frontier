@@ -7,8 +7,16 @@ source ./config.sh
 
 # Determine build type
 BUILD_TYPE="Debug"
-if [ "$1" == "r" ]; then
-    BUILD_TYPE="Release"
+COPY_DATA=true
+for arg in "$@"; do
+    if [ "$arg" == "r" ]; then
+        BUILD_TYPE="Release"
+    elif [ "$arg" == "x" ]; then
+        COPY_DATA=false
+    fi
+done
+
+if [ "$BUILD_TYPE" == "Release" ]; then
     echo "Performing RELEASE build."
 else
     echo "Performing DEBUG build (default)."
@@ -68,8 +76,10 @@ if [ -f "bin/$APP_NAME" ]; then
     # mkdir -p "./bin/data/themes"
     # cp -r ../themes/* "./bin/data/themes/" 2>/dev/null || true
 
-    mkdir -p "./bin/data"
-    cp -a ../data/. "./bin/data/"
+    if [ "$COPY_DATA" == true ]; then
+        mkdir -p "./bin/data"
+        cp -a ../data/. "./bin/data/"
+    fi
 
 
 

@@ -9,7 +9,7 @@ namespace space_loop
     GameScreen runGameLoop()
     {
         loadPlanetTextures();
-        loadItemTextures();
+        space_loop::loadItemTextures();
         loadStarTextures();
         loadPlayerTexture();
         GameScreen next_screen { GameScreen::SPACE };
@@ -18,6 +18,7 @@ namespace space_loop
         {
             if (IsKeyPressed(KEY_Q))
             {
+                saveVarsToConfig();
                 return GameScreen::QUIT;
             }
 
@@ -81,7 +82,7 @@ namespace space_loop
         }
 
         unloadPlanetTextures();
-        unloadItemTextures();
+        space_loop::unloadItemTextures();
         unloadStarTextures();
         unloadPlayerTexture();
 
@@ -97,7 +98,7 @@ namespace space_loop
         next_scr = drawPlanets();
         if (next_scr != GameScreen::SPACE) return next_scr;
 
-        next_scr = drawItems();
+        next_scr = space_loop::drawItems();
         if (next_scr != GameScreen::SPACE) return next_scr;
 
         drawPlayer(rotation);

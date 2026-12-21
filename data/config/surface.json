@@ -1,11 +1,20 @@
 {
   "game": {
     "location": {
-      "x": -113,
-      "y": -67
+      "x": -140,
+      "y": 181
     }
   },
+  "items": {
+    "distance": 180000
+  },
   "player": {
-    "fuel": 97
-  }
+    "fuel": 100
+  },
+  "taken_items": [
+    {
+      "x": -20,
+      "y": 246
+    }
+  ]
 }

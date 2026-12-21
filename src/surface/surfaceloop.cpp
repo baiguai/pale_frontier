@@ -252,6 +252,16 @@ namespace surface_loop
         return Vector2{ (float)itemX, (float)itemY };
     }
 
+    static bool isLand(uint64_t seed, const int itemX, const int itemY)
+    {
+        double wx = itemX * surface_sector_size * surface_zoom;
+        double wy = itemY * surface_sector_size * surface_zoom;
+        if (sampleHeight(wx, wy, seed) >= elevation_walkable)
+            return true;
+
+        return false;
+    }
+
     static Vector2 spawnNearPort(uint64_t seed, const Port& port)
     {
         int halfTilesX = GetScreenWidth() / 2 / surface_sector_size;
@@ -270,10 +280,13 @@ namespace surface_loop
 
 
 
-    GameScreen runGameLoop()
+    GameScreen runGameLoop(bool resume)
     {
         loadPlayerTexture();
         loadPortTexture();
+        surface_loop::loadItemTextures();
+        GameScreen next_screen { GameScreen::SPACE };
+
         int p_x = static_cast<int>(floor(current_planet.x));
         int p_y = static_cast<int>(floor(current_planet.y));
 
@@ -311,10 +324,11 @@ namespace surface_loop
             }
             surface_ports = { p };
             savePorts(getPlanetPath(p_x, p_y));
+            saveVarsToConfig();
         }
         else {
             loadPorts(getPlanetPath(p_x, p_y));
-            if (!surface_ports.empty())
+            if (!surface_ports.empty() && !resume)
                 surface_camera = spawnNearPort(planetSeed, surface_ports[0]);
         }
 
@@ -322,6 +336,11 @@ namespace surface_loop
         {
             if (IsKeyPressed(KEY_Q))
             {
+                saveVarsToConfig();
+                unloadPlayerTexture();
+                unloadPortTexture();
+                unloadCloudTexture();
+                surface_loop::unloadItemTextures();
                 return GameScreen::QUIT;
             }
 
@@ -393,7 +412,12 @@ namespace surface_loop
                     }
                 }
 
-                drawSurface();
+                next_screen = drawSurface();
+
+                if (next_screen != GameScreen::SURFACE)
+                {
+                    return next_screen;
+                }
 
                 int playerSectorX = static_cast<int>(floor(surface_camera.x)) + GetScreenWidth() / 2 / surface_sector_size;
                 int playerSectorY = static_cast<int>(floor(surface_camera.y)) + GetScreenHeight() / 2 / surface_sector_size;
@@ -402,6 +426,11 @@ namespace surface_loop
                     int dx = playerSectorX - port.x;
                     int dy = playerSectorY - port.y;
                     if (dx * dx + dy * dy < 16) {
+                        saveVarsToConfig();
+                        unloadPlayerTexture();
+                        unloadPortTexture();
+                        unloadCloudTexture();
+                        surface_loop::unloadItemTextures();
                         return GameScreen::SPACE;
                     }
                 }
@@ -414,12 +443,15 @@ namespace surface_loop
         unloadPlayerTexture();
         unloadPortTexture();
         unloadCloudTexture();
+        surface_loop::unloadItemTextures();
 
         return GameScreen::SURFACE;
     }
 
-    void drawSurface()
+    GameScreen drawSurface()
     {
+        GameScreen next_scr { GameScreen::SURFACE };
+
         generateSurface();
         int cam_x_int = static_cast<int>(floor(surface_camera.x));
         int cam_y_int = static_cast<int>(floor(surface_camera.y));
@@ -429,8 +461,14 @@ namespace surface_loop
             float py = (port.y - cam_y_int) * surface_sector_size - 32;
             DrawTexture(portTexture, (int)px, (int)py, WHITE);
         }
+
+        next_scr = surface_loop::drawItems();
+        if (next_scr != GameScreen::SURFACE) return next_scr;
+
         drawPlayer(rotation);
         drawClouds();
+
+        return next_scr;
     }
 
     void generateSurface()

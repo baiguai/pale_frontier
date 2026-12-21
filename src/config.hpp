@@ -46,6 +46,17 @@ inline void loadTakenItems()
         taken_items.push_back({ o["x"], o["y"] });
 }
 
+inline void loadTakenSurfaceItems()
+{
+    std::ifstream in("data/config/surface.json");
+    if (!in.good()) return;
+    json j; in >> j;
+    if (!j.contains("taken_items")) return;
+    taken_surface_items.clear();
+    for (const auto& o : j["taken_items"])
+        taken_surface_items.push_back({ o["x"], o["y"] });
+}
+
 inline void saveTakenItems()
 {
     json j;
@@ -66,6 +77,26 @@ inline void saveTakenItems()
     if (out.good()) out << j.dump(2) << std::endl;
 }
 
+inline void saveTakenSurfaceItems()
+{
+    json j;
+    std::ifstream in("data/config/surface.json");
+    if (in.good()) in >> j;
+
+    json arr = json::array();
+    for (const auto& item : taken_surface_items)
+    {
+        json obj;
+        obj["x"] = item.first;
+        obj["y"] = item.second;
+        arr.push_back(obj);
+    }
+    j["taken_items"] = arr;
+
+    std::ofstream out("data/config/surface.json");
+    if (out.good()) out << j.dump(2) << std::endl;
+}
+
 inline void loadVarsFromConfig()
 {
     std::string_view t { "SPACE" };
@@ -82,6 +113,7 @@ inline void loadVarsFromConfig()
 
     player_space_fuel = readJsonValue("data/config/space.json", "player.fuel", 100);
     item_distance = readJsonValue("data/config/space.json", "items.distance", 180000);
+    sfc_item_distance = readJsonValue("data/config/surface.json", "items.distance", 1800);
     planet_distance = readJsonValue("data/config/space.json", "planets.distance", 64000);
     star_distance_01 = readJsonValue("data/config/space.json", "stars.lvl1.distance", 9000);
     star_distance_02 = readJsonValue("data/config/space.json", "stars.lvl2.distance", 3000);
@@ -92,6 +124,7 @@ inline void loadVarsFromConfig()
 
     // Restore taken items
     loadTakenItems();
+    loadTakenSurfaceItems();
 
     // Restore the player's position
     int max_dist = generalRand(25000);
@@ -123,6 +156,7 @@ inline void saveVarsToConfig()
     saveJsonValue("data/config/surface.json", "game.location.y", static_cast<int>(floor(surface_camera.y)));
 
     saveTakenItems();
+    saveTakenSurfaceItems();
 }
 
 inline void savePlayerMinerals()
